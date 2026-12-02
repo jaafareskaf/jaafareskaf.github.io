@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setting up a timecoding team · Jaafar Eskaf</title>
+  <meta name="description" content="Case study: starting a subtitle timing section from scratch, with rules, checks, training and a small team.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Jaafar Eskaf</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="cv.pdf">CV</a><a href="mailto:jaafar.eskaf@gmail.com">Contact</a></nav>
+</header>
+
+<main>
+  <p class="kicker">Case study · 2022 onwards</p>
+  <h1>Setting up a timecoding team</h1>
+  <p class="lead">In 2022 the company needed its own subtitle timing (timecoding) section instead of relying on outside help. I set it up: the workflow, the rules, the checks and the people.</p>
+
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Founded and led the section</dd></div>
+    <div><dt>Team</dt><dd>2 employees, 6 freelancers</dd></div>
+    <div><dt>Trained</dt><dd>8 people</dd></div>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>Timing decides when each subtitle appears and disappears. Good timing is invisible; bad timing makes viewers read too fast or miss lines. Every platform has its own rules, and without written standards each person timed files their own way, so quality depended on who did the file.</p>
+
+  <h2>What I set up</h2>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 960 200" role="img" aria-labelledby="c-title c-desc">
+      <title id="c-title">Timecoding workflow</title>
+      <desc id="c-desc">Written rules feed training and timing work; files pass automated format checks and a human review, and findings update the rules.</desc>
+      <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="box" x="10" y="40" width="160" height="90" rx="8"/>
+      <text x="90" y="80" text-anchor="middle">Written rules</text>
+      <text class="sub" x="90" y="100" text-anchor="middle">per platform</text>
+      <path class="arrow" d="M170 85H198"/>
+      <rect class="human" x="200" y="40" width="160" height="90" rx="8"/>
+      <text x="280" y="80" text-anchor="middle">Training</text>
+      <text class="sub" x="280" y="100" text-anchor="middle">practice files + feedback</text>
+      <path class="arrow" d="M360 85H388"/>
+      <rect class="human" x="390" y="40" width="160" height="90" rx="8"/>
+      <text x="470" y="80" text-anchor="middle">Timing</text>
+      <text class="sub" x="470" y="100" text-anchor="middle">team members</text>
+      <path class="arrow" d="M550 85H578"/>
+      <rect class="box" x="580" y="40" width="160" height="90" rx="8"/>
+      <text x="660" y="80" text-anchor="middle">Automated checks</text>
+      <text class="sub" x="660" y="100" text-anchor="middle">SRT format + timing rules</text>
+      <path class="arrow" d="M740 85H768"/>
+      <rect class="human" x="770" y="40" width="180" height="90" rx="8"/>
+      <text x="860" y="80" text-anchor="middle">Review + report</text>
+      <text class="sub" x="860" y="100" text-anchor="middle">errors by category</text>
+      <path class="arrow" d="M860 130V170H90V132"/>
+      <text class="sub" x="475" y="162" text-anchor="middle">recurring errors update the rules and the training</text>
+    </svg>
+    <figcaption>Dashed boxes are people; solid boxes are documents and checks.</figcaption>
+  </figure>
+
+  <ul>
+    <li><b>Workflows and timing rules</b> written down per platform, with quality benchmarks for finished SRT files.</li>
+    <li><b>Automated validation</b> of SRT format and timing rules, so reviewers spend their time on judgment calls, not counting frames.</li>
+    <li><b>Training</b> for new team members, built on the same rules and real practice files.</li>
+    <li><b>Structured QA reports</b> that sort mistakes into categories, building on the defect list I had used earlier as a quality controller.</li>
+  </ul>
+
+  <h2>What the company has now</h2>
+  <p>Timing is done in-house by a trained team, to written standards. New people learn from the same rules everyone else follows, and recurring mistakes show up in the reports instead of being fixed quietly one file at a time.</p>
+</main>
+
+<footer class="site"><p><a href="index.html">← All work</a></p></footer>
+</body>
+</html>

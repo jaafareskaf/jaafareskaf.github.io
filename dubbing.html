@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArabicDubStudio · Jaafar Eskaf</title>
+  <meta name="description" content="Case study: a dubbing tool built on Subtitle Edit and the ElevenLabs API for generating, fitting and mixing Arabic voice tracks.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Jaafar Eskaf</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="cv.pdf">CV</a><a href="mailto:jaafar.eskaf@gmail.com">Contact</a></nav>
+</header>
+
+<main>
+  <p class="kicker">Case study · 2026</p>
+  <h1>ArabicDubStudio</h1>
+  <p class="lead">A dubbing workspace built inside a fork of the open-source Subtitle Edit. It turns a translated script into Arabic voice lines, fits each line to its time slot, and mixes the result back under the original music and effects.</p>
+
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Designed and built it</dd></div>
+    <div><dt>Stack</dt><dd>C#, .NET 8</dd></div>
+    <div><dt>Services</dt><dd>ElevenLabs, Demucs, ffmpeg</dd></div>
+    <div><dt>Tests</dt><dd>172 automated tests</dd></div>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>AI voices can now speak convincing Arabic, but a voice file is not a dub. Each line has to start on time, fit the length of the original line, sound like the same character every time, and sit under the original music and effects. Doing this by hand across separate tools was slow, and every regenerated line costs money.</p>
+
+  <h2>What I built</h2>
+  <p>One workspace that follows the cue list from start to finish, so the person dubbing can see and hear every line in place before anything is exported.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 960 250" role="img" aria-labelledby="d-title d-desc">
+      <title id="d-title">Dubbing workflow</title>
+      <desc id="d-desc">Cue import, voice generation, fitting, placement and mixing, with a human confirmation step before any paid generation.</desc>
+      <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="box" x="10" y="40" width="160" height="90" rx="8"/>
+      <text x="90" y="80" text-anchor="middle">Import cues</text>
+      <text class="sub" x="90" y="100" text-anchor="middle">lines, times, speakers</text>
+      <path class="arrow" d="M170 85H198"/>
+      <rect class="box" x="200" y="40" width="160" height="90" rx="8"/>
+      <text x="280" y="80" text-anchor="middle">Generate voices</text>
+      <text class="sub" x="280" y="100" text-anchor="middle">one voice per character</text>
+      <path class="arrow" d="M360 85H388"/>
+      <rect class="box" x="390" y="40" width="160" height="90" rx="8"/>
+      <text x="470" y="80" text-anchor="middle">Fit each line</text>
+      <text class="sub" x="470" y="100" text-anchor="middle">stretch, overflow or edit</text>
+      <path class="arrow" d="M550 85H578"/>
+      <rect class="box" x="580" y="40" width="160" height="90" rx="8"/>
+      <text x="660" y="80" text-anchor="middle">Place on timeline</text>
+      <text class="sub" x="660" y="100" text-anchor="middle">exact start, both waveforms</text>
+      <path class="arrow" d="M740 85H768"/>
+      <rect class="box" x="770" y="40" width="180" height="90" rx="8"/>
+      <text x="860" y="72" text-anchor="middle">Mix and export</text>
+      <text class="sub" x="860" y="92" text-anchor="middle">over music + effects</text>
+      <text class="sub" x="860" y="108" text-anchor="middle">split with Demucs</text>
+      <path class="arrow" d="M90 168V132"/>
+      <rect class="human" x="10" y="170" width="350" height="60" rx="8"/>
+      <text x="185" y="198" text-anchor="middle">Person confirms speakers and voices</text>
+      <text class="sub" x="185" y="216" text-anchor="middle">before any paid generation starts</text>
+    </svg>
+    <figcaption>Solid boxes are automated; the dashed box is the check a person makes before money is spent.</figcaption>
+  </figure>
+
+  <h3>A few decisions that mattered</h3>
+  <ul>
+    <li><b>Confirm before spending.</b> Speaker names in scripts are messy ("JOHN", "John (V.O.)"). The tool groups them and asks a person to confirm the cast before a single paid line is generated.</li>
+    <li><b>Keep every take.</b> Each generated line is logged with its settings, so an earlier take can be played and reused instead of paying for it again.</li>
+    <li><b>Predict the fit.</b> The voice model has no speed control, so the tool estimates whether a line will fit its slot and suggests stretching it, letting it run over, or shortening the text.</li>
+    <li><b>Show cost as you go.</b> Usage is read from each response, so the running cost of an episode is always visible.</li>
+    <li><b>Few moving parts.</b> The core library has no third-party packages, which keeps it easy to build and test.</li>
+  </ul>
+
+  <h2>What it gives the team</h2>
+  <p>The person dubbing works in one place: they hear the Arabic line against the original, see both waveforms on the same scale, fix only the lines that don't fit, and export a mixed track that is ready for review.</p>
+
+  <h2>Demo</h2>
+  <div class="video">Demo video coming soon. It dubs a short scene from the open film <i>Sintel</i>.</div>
+  <p class="note">Subtitle Edit is an open-source project by Nikolaj Olsson. No client material is shown here.</p>
+</main>
+
+<footer class="site"><p><a href="index.html">← All work</a></p></footer>
+</body>
+</html>

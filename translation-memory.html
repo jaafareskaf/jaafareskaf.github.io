@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Translation memory from PDFs · Jaafar Eskaf</title>
+  <meta name="description" content="Case study: OCR, cleanup and sentence alignment of a large bilingual PDF archive into a translation memory.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Jaafar Eskaf</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="cv.pdf">CV</a><a href="mailto:jaafar.eskaf@gmail.com">Contact</a></nav>
+</header>
+
+<main>
+  <p class="kicker">Case study · 2026</p>
+  <h1>Building a translation memory from PDFs</h1>
+  <p class="lead">A client had a large archive of books and documents in Arabic and English, mostly as PDFs. The goal was a translation memory: every sentence paired with its translation, ready for translators to reuse.</p>
+
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Planned and ran the project</dd></div>
+    <div><dt>Size</dt><dd>About 12 million words</dd></div>
+    <div><dt>Duration</dt><dd>About 4 months</dd></div>
+    <div><dt>Tools</dt><dd>Python, OCR models, Gemini</dd></div>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>The company had never done this kind of project before. Many PDFs were scans, so there was no text to start from. Arabic OCR makes mistakes that English OCR doesn't, and even with clean text, a book and its translation rarely line up sentence by sentence.</p>
+
+  <h2>What I built</h2>
+  <p>A batch pipeline where each stage writes files that the next stage reads, so any stage can be rerun on its own when something needs fixing.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 960 250" role="img" aria-labelledby="t-title t-desc">
+      <title id="t-title">Translation memory pipeline</title>
+      <desc id="t-desc">PDFs go through OCR, cleanup, sentence alignment and duplicate removal to become a translation memory, with human spot checks.</desc>
+      <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="box" x="10" y="40" width="160" height="90" rx="8"/>
+      <text x="90" y="80" text-anchor="middle">OCR</text>
+      <text class="sub" x="90" y="100" text-anchor="middle">several models, cloud GPUs</text>
+      <path class="arrow" d="M170 85H198"/>
+      <rect class="box" x="200" y="40" width="160" height="90" rx="8"/>
+      <text x="280" y="80" text-anchor="middle">Clean up</text>
+      <text class="sub" x="280" y="100" text-anchor="middle">fix OCR errors, layout</text>
+      <path class="arrow" d="M360 85H388"/>
+      <rect class="box" x="390" y="40" width="160" height="90" rx="8"/>
+      <text x="470" y="80" text-anchor="middle">Align sentences</text>
+      <text class="sub" x="470" y="100" text-anchor="middle">LLM in batches + bleualign</text>
+      <path class="arrow" d="M550 85H578"/>
+      <rect class="box" x="580" y="40" width="160" height="90" rx="8"/>
+      <text x="660" y="80" text-anchor="middle">Remove duplicates</text>
+      <text class="sub" x="660" y="100" text-anchor="middle">across the archive</text>
+      <path class="arrow" d="M740 85H768"/>
+      <rect class="box" x="770" y="40" width="180" height="90" rx="8"/>
+      <text x="860" y="80" text-anchor="middle">Translation memory</text>
+      <text class="sub" x="860" y="100" text-anchor="middle">+ word-count reports</text>
+      <rect class="human" x="200" y="170" width="540" height="60" rx="8"/>
+      <text x="470" y="198" text-anchor="middle">Linguists spot-check samples at each stage</text>
+      <text class="sub" x="470" y="216" text-anchor="middle">problems go back to the stage that caused them</text>
+      <path class="arrow" d="M280 168V132"/>
+      <path class="arrow" d="M470 168V132"/>
+    </svg>
+    <figcaption>Each stage saves its output, so a fix to one stage doesn't mean starting over.</figcaption>
+  </figure>
+
+  <h3>A few decisions that mattered</h3>
+  <ul>
+    <li><b>Compare OCR models on real pages first.</b> I tested several open and commercial OCR models on sample pages from the archive and used each where it did best, running the open models on rented cloud GPUs.</li>
+    <li><b>Batch the expensive steps.</b> Alignment with a large language model ran in batches through Vertex AI, which kept cost and time predictable at this size.</li>
+    <li><b>Two aligners are better than one.</b> A classic alignment tool (bleualign) served as a cross-check on the model's pairings.</li>
+    <li><b>Count words the way the client is billed.</b> The pipeline produced the word-count reports the delivery was measured by.</li>
+  </ul>
+
+  <h2>What the company has now</h2>
+  <p>The project was delivered, and the company now has a working method and tools for this kind of work, which it didn't have before. The same stages can be reused for the next archive, with only the OCR settings tuned to the new material.</p>
+
+  <p class="note">The client and the documents are not named here. No client material is shown.</p>
+</main>
+
+<footer class="site"><p><a href="index.html">← All work</a></p></footer>
+</body>
+</html>

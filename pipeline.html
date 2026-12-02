@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI translation first drafts · Jaafar Eskaf</title>
+  <meta name="description" content="Case study: an AI pipeline that prepares context-aware Arabic first drafts of episodes and checks them against the video.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Jaafar Eskaf</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="cv.pdf">CV</a><a href="mailto:jaafar.eskaf@gmail.com">Contact</a></nav>
+</header>
+
+<main>
+  <p class="kicker">Case study · 2025–2026</p>
+  <h1>AI translation first drafts</h1>
+  <p class="lead">A pipeline that prepares an Arabic first draft of an episode with the context a human translator would use, then checks the draft against the video before an editor sees it.</p>
+
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Designed and built it</dd></div>
+    <div><dt>Used by</dt><dd>Subtitling team, daily</dd></div>
+    <div><dt>Tools</dt><dd>Python, Whisper, LLMs</dd></div>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>Every episode started with a freelance translator writing a first draft from scratch. Drafts arrived at different speeds and quality levels, and editors spent much of their time fixing the same kinds of mistakes.</p>
+  <p>Arabic makes this harder than many languages. A line like "Are you coming?" needs to know who is speaking, to whom, and whether it is one person or several, because verbs and pronouns change with gender and number. A machine translation of the subtitle text alone gets these wrong often.</p>
+
+  <h2>What I built</h2>
+  <p>A step-by-step pipeline that gives the model the context a translator gets from watching the episode, and that stops to ask a person only about lines it can't resolve.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 960 250" role="img" aria-labelledby="p-title p-desc">
+      <title id="p-title">Translation pipeline</title>
+      <desc id="p-desc">Five automated steps from video and script to a checked Arabic draft, followed by human review.</desc>
+      <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="box" x="10" y="40" width="160" height="90" rx="8"/>
+      <text x="90" y="80" text-anchor="middle">Align script</text>
+      <text class="sub" x="90" y="100" text-anchor="middle">to the audio for timing</text>
+      <path class="arrow" d="M170 85H198"/>
+      <rect class="box" x="200" y="40" width="160" height="90" rx="8"/>
+      <text x="280" y="80" text-anchor="middle">Identify speakers</text>
+      <text class="sub" x="280" y="100" text-anchor="middle">from frames + dialogue</text>
+      <path class="arrow" d="M360 85H388"/>
+      <rect class="box" x="390" y="40" width="160" height="90" rx="8"/>
+      <text x="470" y="80" text-anchor="middle">Add context</text>
+      <text class="sub" x="470" y="100" text-anchor="middle">addressee, tone, glossary</text>
+      <path class="arrow" d="M550 85H578"/>
+      <rect class="box" x="580" y="40" width="160" height="90" rx="8"/>
+      <text x="660" y="72" text-anchor="middle">Translate in stages</text>
+      <text class="sub" x="660" y="92" text-anchor="middle">meaning → phrasing →</text>
+      <text class="sub" x="660" y="108" text-anchor="middle">grammar → style guide</text>
+      <path class="arrow" d="M740 85H768"/>
+      <rect class="box" x="770" y="40" width="180" height="90" rx="8"/>
+      <text x="860" y="72" text-anchor="middle">Check against video</text>
+      <text class="sub" x="860" y="92" text-anchor="middle">register, gender,</text>
+      <text class="sub" x="860" y="108" text-anchor="middle">singular / plural</text>
+      <path class="arrow" d="M860 130V168"/>
+      <rect class="human" x="580" y="170" width="370" height="60" rx="8"/>
+      <text x="765" y="198" text-anchor="middle">Human editor reviews the draft</text>
+      <text class="sub" x="765" y="216" text-anchor="middle">only unresolved lines are flagged as questions</text>
+    </svg>
+    <figcaption>Solid boxes are automated; the dashed box is the person who stays in charge of the final text.</figcaption>
+  </figure>
+
+  <h3>A few decisions that mattered</h3>
+  <ul>
+    <li><b>The script is always the source of truth.</b> Speech-to-text is only used for timing and cross-checks, never as the text to translate.</li>
+    <li><b>Meaning before wording.</b> The model first works out what a line really means (sarcasm, softened requests, idioms), then writes natural Arabic, instead of translating word by word.</li>
+    <li><b>Names and glossary terms are fixed.</b> Agreed spellings from the translation memory always win, so a character's name doesn't change between episodes.</li>
+    <li><b>Line structure never changes.</b> Line count, order and line breaks stay exactly as in the script, so the draft drops straight into the subtitle file.</li>
+  </ul>
+
+  <h2>What the team has now</h2>
+  <p>The subtitling team uses the pipeline for its AI-assisted translation. Editors start from a draft that already respects speaker gender and number, the style guide and the series glossary, so their time goes into the creative parts of the text. Deliveries became faster and cheaper, and simple typos and grammar slips mostly disappeared from first drafts.</p>
+  <p>I also built a separate quality-control tool. It reviews a finished episode against the video, logs each correction under the standard error categories, and writes the scoring report the team used to fill in by hand.</p>
+
+  <h2>Demo</h2>
+  <div class="video">Demo video coming soon. It runs the pipeline on the open film <i>Tears of Steel</i>.</div>
+  <p class="note">This describes a tool I built for my employer. No client material is shown here.</p>
+</main>
+
+<footer class="site"><p><a href="index.html">← All work</a></p></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobSeeker · Jaafar Eskaf</title>
+  <meta name="description" content="Case study: a personal job-search tool that collects postings from several sources and scores them with transparent rules.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="name" href="index.html">Jaafar Eskaf</a>
+  <nav aria-label="Main"><a href="index.html#work">Work</a><a href="cv.pdf">CV</a><a href="mailto:jaafar.eskaf@gmail.com">Contact</a></nav>
+</header>
+
+<main>
+  <p class="kicker">Case study · personal project · 2026</p>
+  <h1>JobSeeker</h1>
+  <p class="lead">A desktop tool I use for my own job search in Germany. It collects postings from several sources into one list, removes duplicates, and scores each job with rules I can read and change.</p>
+
+  <ul class="links">
+    <li><a class="primary" href="https://github.com/jaafareskaf/JobSeeker">View the code on GitHub</a></li>
+  </ul>
+
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Sole developer and user</dd></div>
+    <div><dt>Stack</dt><dd>Python, tkinter, SQLite</dd></div>
+    <div><dt>Tests</dt><dd>pytest</dd></div>
+  </dl>
+
+  <h2>The problem</h2>
+  <p>Applying from abroad means watching many job boards at once. The same job shows up on several of them, most results don't fit, and it's easy to miss whether a salary meets the visa requirements. I wanted one list, without duplicates, sorted by how well each job fits.</p>
+
+  <h2>How it works</h2>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 960 260" role="img" aria-labelledby="j-title j-desc">
+      <title id="j-title">JobSeeker data flow</title>
+      <desc id="j-desc">Job boards, APIs, company career pages, email alerts and manual imports are merged, de-duplicated, scored and shown in one list.</desc>
+      <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+      <rect class="box" x="10" y="10" width="230" height="44" rx="8"/>
+      <text x="125" y="37" text-anchor="middle">Public job-board APIs</text>
+      <rect class="box" x="10" y="64" width="230" height="44" rx="8"/>
+      <text x="125" y="91" text-anchor="middle">Company career pages</text>
+      <rect class="box" x="10" y="118" width="230" height="44" rx="8"/>
+      <text x="125" y="145" text-anchor="middle">LinkedIn / Indeed search</text>
+      <rect class="box" x="10" y="172" width="230" height="44" rx="8"/>
+      <text x="125" y="199" text-anchor="middle">Job-alert emails</text>
+      <rect class="human" x="10" y="226" width="230" height="30" rx="8"/>
+      <text class="sub" x="125" y="246" text-anchor="middle">manual import (JSON)</text>
+      <path class="arrow" d="M240 32L338 110"/>
+      <path class="arrow" d="M240 86L338 118"/>
+      <path class="arrow" d="M240 140H338"/>
+      <path class="arrow" d="M240 194L338 162"/>
+      <path class="arrow" d="M240 241L338 170"/>
+      <rect class="box" x="340" y="95" width="180" height="90" rx="8"/>
+      <text x="430" y="135" text-anchor="middle">Merge + de-duplicate</text>
+      <text class="sub" x="430" y="155" text-anchor="middle">stable IDs per source</text>
+      <path class="arrow" d="M520 140H558"/>
+      <rect class="box" x="560" y="95" width="180" height="90" rx="8"/>
+      <text x="650" y="127" text-anchor="middle">Score with rules</text>
+      <text class="sub" x="650" y="147" text-anchor="middle">title, skills, language,</text>
+      <text class="sub" x="650" y="163" text-anchor="middle">visa salary thresholds</text>
+      <path class="arrow" d="M740 140H778"/>
+      <rect class="box" x="780" y="95" width="170" height="90" rx="8"/>
+      <text x="865" y="135" text-anchor="middle">One sorted list</text>
+      <text class="sub" x="865" y="155" text-anchor="middle">saved in SQLite</text>
+    </svg>
+    <figcaption>Each source is a small collector; if one fails, the others still run.</figcaption>
+  </figure>
+
+  <h3>A few decisions that mattered</h3>
+  <ul>
+    <li><b>Rules instead of a black box.</b> Each score comes with the reasons behind it, so I can see why a job ranked high and adjust the rules when they're wrong.</li>
+    <li><b>Read-only email access.</b> Job-alert emails are read from a separate inbox, without changing or deleting anything.</li>
+    <li><b>Nothing is lost on a re-run.</b> When the same job comes back from a source with less detail, the details already saved are kept.</li>
+    <li><b>Tested.</b> Each collector and the merge logic have automated tests, including sample alert emails.</li>
+  </ul>
+
+  <h2>Demo</h2>
+  <div class="video">Demo video coming soon: one search run from start to finish.</div>
+</main>
+
+<footer class="site"><p><a href="index.html">← All work</a></p></footer>
+</body>
+</html>
